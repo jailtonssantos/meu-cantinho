@@ -471,9 +471,6 @@ a{ color:inherit; text-decoration:none; }
 .donut-caption{ font-size:8.5px; color:var(--tx-low); text-align:center; line-height:1.3; }
 .tx-list{ display:flex; flex-direction:column; gap:9px; margin-top:4px; }
 .tx-row{ display:flex; justify-content:space-between; font-size:11.5px; }
-.tx-click{ cursor:pointer; padding:4px 0; border-radius:6px; }
-.tx-click:hover{ background:rgba(255,255,255,0.05); }
-.tx-edit-in{ width:100%; min-width:0; background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:10px 12px; color:var(--tx-hi); font-size:13px; }
 .tx-name{ color:var(--tx-mid); }
 .tx-amt.in{ color:var(--green); }
 .tx-amt.out{ color:var(--red); }
@@ -645,6 +642,39 @@ html[data-theme="light"] .app-modal-card{ background:rgba(250,250,253,0.97); }
 .tela-back{ border:1px solid var(--border-hi); background:var(--panel); color:var(--tx-mid); border-radius:12px; padding:8px 14px; font-size:13px; cursor:pointer; font-family:inherit; }
 .tela-title{ font-family:var(--font-display); font-size:22px; font-weight:600; }
 .tela-body{ max-width:900px; }
+.fn-title{ font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--tx-low); margin:14px 0 8px; }
+.fn-newline{ display:flex; gap:8px; margin-top:8px; align-items:stretch; }
+.fn-newline .fn-amt{ flex:1; }
+.fn-newline .ghost-btn{ width:auto; padding:9px 12px; white-space:nowrap; }
+.fn-name{ background:rgba(255,255,255,0.05); border:1px solid var(--border-hi); border-radius:10px; color:var(--tx-hi); padding:9px 10px; font-size:13px; font-family:inherit; min-width:0; }
+.fn-name:focus{ outline:none; border-color:var(--violet-2); }
+.fn-row{ display:flex; align-items:center; gap:6px; padding:8px 0; border-bottom:1px solid var(--border); background:none; border-radius:0; border-left:0; border-right:0; border-top:0; margin:0; }
+.fn-row .fn-name{ flex:1; border-color:transparent; background:transparent; }
+.fn-row .fn-name:hover, .fn-row .fn-name:focus{ border-color:var(--border-hi); background:rgba(255,255,255,0.04); }
+.fn-row .fn-amt{ flex:0 0 84px; width:84px; border-color:transparent; background:transparent; text-align:right; padding:9px 6px; }
+.fn-row .fn-amt:hover, .fn-row .fn-amt:focus{ border-color:var(--border-hi); background:rgba(255,255,255,0.04); }
+.fn-sign, .fn-del{ flex:0 0 32px; height:32px; display:flex; align-items:center; justify-content:center; border-radius:10px; cursor:pointer; user-select:none; font-size:15px; }
+.fn-sign.in{ color:var(--green); background:rgba(70,200,150,0.14); }
+.fn-sign.out{ color:var(--amber); background:rgba(240,180,80,0.14); }
+.fn-del{ opacity:0.75; }
+.fn-del:hover{ opacity:1; background:rgba(255,255,255,0.08); }
+/* janelas de pergunta/confirmação do próprio app (no lugar das caixas do navegador) */
+#mcDialog{ position:fixed; inset:0; z-index:700; background:rgba(6,5,12,0.65); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; padding:22px; }
+.mcd-card{ width:100%; max-width:380px; background:rgba(16,13,26,0.98); border:1px solid var(--border-hi); border-radius:20px; padding:20px; box-shadow:0 30px 80px rgba(0,0,0,0.55); }
+html[data-theme="light"] .mcd-card{ background:rgba(250,250,253,0.99); }
+.mcd-msg{ font-size:14px; line-height:1.45; white-space:pre-wrap; color:var(--tx-hi); }
+.mcd-input{ width:100%; margin-top:12px; background:rgba(255,255,255,0.05); border:1px solid var(--border-hi); border-radius:10px; color:var(--tx-hi); padding:11px 12px; font-size:14px; font-family:inherit; }
+.mcd-input:focus{ outline:none; border-color:var(--violet-2); }
+.mcd-actions{ display:flex; gap:10px; margin-top:16px; }
+
+.fn-balance{ display:flex; justify-content:space-between; align-items:baseline; padding:12px 14px; border:1px solid var(--border-hi); border-radius:14px; background:var(--panel); margin-bottom:12px; font-size:12px; color:var(--tx-low); }
+.fn-balance b{ font-family:var(--font-display); font-size:20px; color:var(--tx-hi); }
+.fn-base label{ font-size:12px; color:var(--tx-low); display:block; margin-bottom:6px; }
+.fn-row{ background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:10px; margin-bottom:8px; }
+.fn-amt{ flex:1; min-width:0; background:rgba(255,255,255,0.05); border:1px solid var(--border-hi); border-radius:10px; color:var(--tx-hi); padding:9px 10px; font-size:13px; font-family:var(--font-mono); }
+.fn-type{ background:rgba(255,255,255,0.05); border:1px solid var(--border-hi); border-radius:10px; color:var(--tx-hi); padding:9px 10px; font-size:13px; font-family:inherit; min-width:0; }
+.fn-amt:focus, .fn-type:focus{ outline:none; border-color:var(--violet-2); }
+
 .sync-box{ margin-top:16px; padding:12px; border:1px solid var(--border-hi); border-radius:14px; background:var(--panel); }
 .sync-box input, .sync-box textarea{ width:100%; background:rgba(255,255,255,0.05); border:1px solid var(--border-hi); border-radius:10px; color:var(--tx-hi); padding:9px 10px; font-size:13px; font-family:inherit; margin-top:8px; }
 .sync-box textarea{ min-height:96px; font-family:var(--font-mono); font-size:11px; }
@@ -1779,7 +1809,34 @@ body.tela-musica .player-popover-backdrop{ display:none !important; }
 
 <input type="file" id="musicFileInput" accept="audio/*" multiple style="display:none;">
 
-<script>
+<script>// ---- Janelas de pergunta/confirmação do próprio app (as caixas do navegador podem ser bloqueadas) ----
+function mcDialog(opts){
+  return new Promise(resolve=>{
+    const old = document.getElementById('mcDialog'); if(old) old.remove();
+    const ov = document.createElement('div');
+    ov.id = 'mcDialog';
+    ov.innerHTML = '<div class="mcd-card"><div class="mcd-msg"></div>'+(opts.input ? '<input class="mcd-input" type="text" autocomplete="off">' : '')+'<div class="mcd-actions"><button class="ghost-btn" data-r="no">'+(opts.input ? 'Cancelar' : 'Não')+'</button><button class="ghost-btn primary" data-r="ok">'+(opts.input ? 'OK' : 'Sim')+'</button></div></div>';
+    ov.querySelector('.mcd-msg').textContent = String(opts.msg == null ? '' : opts.msg);
+    document.body.appendChild(ov);
+    const inp = ov.querySelector('input');
+    if(inp){ inp.value = (opts.def == null ? '' : String(opts.def)); setTimeout(()=>{ inp.focus(); inp.select(); }, 40); }
+    else { setTimeout(()=>{ const b = ov.querySelector('[data-r="ok"]'); if(b) b.focus(); }, 40); }
+    function onKey(e){
+      if(e.key === 'Enter'){ e.preventDefault(); e.stopPropagation(); ov.querySelector('[data-r="ok"]').click(); }
+      else if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); cancel(); }
+    }
+    function done(v){ document.removeEventListener('keydown', onKey, true); ov.remove(); resolve(v); }
+    const cancel = ()=> done(opts.input ? null : false);
+    document.addEventListener('keydown', onKey, true);
+    ov.addEventListener('click', e=>{ if(e.target === ov) cancel(); });
+    ov.querySelector('[data-r="no"]').addEventListener('click', cancel);
+    ov.querySelector('[data-r="ok"]').addEventListener('click', ()=> done(opts.input ? inp.value : true));
+  });
+}
+function mcPrompt(msg, def){ return mcDialog({ msg, input:true, def }); }
+function mcConfirm(msg){ return mcDialog({ msg, input:false }); }
+
+
 // ---- Sincronização: observa tudo que o app grava no localStorage (mc_*) ----
 (function(){
   try{
@@ -2184,8 +2241,8 @@ function renderHabitsGrid(){
         <div class="ghost-btn" id="habitRenameBtn" style="margin-bottom:10px;">✎ Renomear</div>
         <div class="ghost-btn" id="habitDeleteBtn" style="color:var(--red);">🗑 Excluir hábito</div>
       `);
-      document.getElementById('habitRenameBtn').addEventListener('click', ()=>{
-        const newName = prompt('Novo nome do hábito:', habit.name);
+      document.getElementById('habitRenameBtn').addEventListener('click', async ()=>{
+        const newName = (await mcPrompt('Novo nome do hábito:', habit.name));
         if(newName && newName.trim()){
           habit.name = newName.trim();
           saveHabitsList();
@@ -2194,8 +2251,8 @@ function renderHabitsGrid(){
         }
         closeModal();
       });
-      document.getElementById('habitDeleteBtn').addEventListener('click', ()=>{
-        if(confirm('Excluir o hábito "'+habit.name+'"? Isso não pode ser desfeito.')){
+      document.getElementById('habitDeleteBtn').addEventListener('click', async ()=>{
+        if((await mcConfirm('Excluir o hábito "'+habit.name+'"? Isso não pode ser desfeito.'))){
           habitsList = habitsList.filter(h=>h.id!==habitId);
           saveHabitsList();
           renderHabitsGrid();
@@ -2208,8 +2265,8 @@ function renderHabitsGrid(){
 }
 renderHabitsGrid();
 
-document.getElementById('addHabitBtn').addEventListener('click', ()=>{
-  const name = prompt('Nome do novo hábito:');
+document.getElementById('addHabitBtn').addEventListener('click', async ()=>{
+  const name = (await mcPrompt('Nome do novo hábito:'));
   if(!name || !name.trim()) return;
   habitsList.push({ id:Date.now(), name:name.trim() });
   saveHabitsList();
@@ -2451,9 +2508,9 @@ function openTasksModal(){
     });
   });
   appModalBody.querySelectorAll('[data-del]').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
+    btn.addEventListener('click', async ()=>{
       const i = +btn.dataset.del;
-      if(!confirm('Apagar a tarefa "'+tasksData[i].name+'"?')) return;
+      if(!(await mcConfirm('Apagar a tarefa "'+tasksData[i].name+'"?'))) return;
       tasksData.splice(i,1);
       saveTasks();
       if(typeof renderQuickGlance === 'function') renderQuickGlance();
@@ -2547,12 +2604,12 @@ function toggleAgendaDone(id){
   renderAgenda();
   showToast(it.done ? (gaveXp ? '✓ Concluído! +10 XP' : '✓ Concluído') : 'Desmarcado');
 }
-function editAgendaItem(id){
+async function editAgendaItem(id){
   const it = findAgendaItem(id);
   if(!it) return;
-  const newName = prompt('Editar nome do item:', it.name);
+  const newName = (await mcPrompt('Editar nome do item:', it.name));
   if(newName === null) return;
-  const newTime = prompt('Editar horário (ex: 14:30, ou deixe vazio):', it.time || '');
+  const newTime = (await mcPrompt('Editar horário (ex: 14:30, ou deixe vazio):', it.time || ''));
   if(newTime === null) return;
   it.name = newName.trim() || it.name;
   it.time = (newTime||'').trim();
@@ -2560,10 +2617,10 @@ function editAgendaItem(id){
   renderAgenda();
   showToast('✓ Item atualizado');
 }
-function deleteAgendaItem(id){
+async function deleteAgendaItem(id){
   const it = findAgendaItem(id);
   if(!it) return;
-  if(!confirm('Excluir "'+it.name+'" da agenda de hoje?')) return;
+  if(!(await mcConfirm('Excluir "'+it.name+'" da agenda de hoje?'))) return;
   if(it.calRef){
     const arr = calendarEvents[it.calRef.date];
     if(arr) arr.splice(it.calRef.index,1);
@@ -2682,11 +2739,11 @@ function renderDayDetail(dateKey, container){
       renderDayDetail(dateKey, container);
     });
   });
-  document.getElementById('addDayEventBtn').addEventListener('click', ()=>{
-    const title = prompt('Nome do evento:');
+  document.getElementById('addDayEventBtn').addEventListener('click', async ()=>{
+    const title = (await mcPrompt('Nome do evento:'));
     if(!title || !title.trim()) return;
-    const time = prompt('Horário (opcional, ex: 14:30):') || '';
-    const linkNote = confirm('Criar uma nota vinculada a este evento?');
+    const time = (await mcPrompt('Horário (opcional, ex: 14:30):')) || '';
+    const linkNote = (await mcConfirm('Criar uma nota vinculada a este evento?'));
     if(!calendarEvents[dateKey]) calendarEvents[dateKey] = [];
     calendarEvents[dateKey].push({ title:title.trim(), time:time.trim(), done:false, linkedNote:linkNote });
     saveCalendarEvents();
@@ -2801,7 +2858,7 @@ function refreshGoalCard(cardEl, g){
   const box = document.getElementById('goalsEditor');
   if(!box) return;
   const find = el => { const c = el.closest('[data-g]'); return c ? { cardEl:c, g:goalsData.find(x=>x.id===c.dataset.g) } : {}; };
-  box.addEventListener('click', e=>{
+  box.addEventListener('click', async e=>{
     const a = e.target.closest('[data-act]'); if(!a) return;
     const act = a.dataset.act;
     if(act==='add-goal'){
@@ -2810,7 +2867,7 @@ function refreshGoalCard(cardEl, g){
     }
     const { cardEl, g } = find(a); if(!g) return;
     if(act==='del-goal'){
-      if(!confirm('Apagar a meta "'+g.name+'"?')) return;
+      if(!(await mcConfirm('Apagar a meta "'+g.name+'"?'))) return;
       goalsData = goalsData.filter(x=>x.id!==g.id); saveGoals(); renderGoalsEditor();
     } else if(act==='inc' || act==='dec'){
       g.cur = Math.max(0, Math.round((g.cur + (act==='inc'?1:-1))*100)/100);
@@ -2836,39 +2893,24 @@ renderGoalsEditor();
 function openGoalsModal(){ handleNavAction('metas'); }
 
 // ============ FINANCE ============
-let financeBase = 230;      // saldo de antes das transações (editável)
 let financeAvailable = 1240;
+let financeBase = 230;      // saldo de antes das transações (editável)
 let transactions = [
-  { id:'tx1', name:'Salário', amount:1450 },
-  { id:'tx2', name:'Mercado', amount:-320 },
-  { id:'tx3', name:'Academia', amount:-120 }
+  { name:'Salário', amount:1450 },
+  { name:'Mercado', amount:-320 },
+  { name:'Academia', amount:-120 }
 ];
-let _txSeq = 0;
-function newTxId(){ return 'tx'+Date.now().toString(36)+(++_txSeq); }
-function txSum(){ return transactions.reduce((s,t)=>s+t.amount,0); }
-function round2(n){ return Math.round(n*100)/100; }
 try{
   const savedFin = JSON.parse(localStorage.getItem('mc_finance_v2') || 'null');
   if(savedFin && Array.isArray(savedFin.tx) && typeof savedFin.avail === 'number'){
     transactions = savedFin.tx;
-    financeBase = (typeof savedFin.base === 'number') ? savedFin.base : round2(savedFin.avail - txSum());
+    financeAvailable = savedFin.avail;
+    financeBase = (typeof savedFin.base === 'number') ? savedFin.base : (savedFin.avail - savedFin.tx.reduce((a,t)=>a+(t.amount||0),0));
   }
 }catch(e){}
-transactions.forEach(t=>{ if(!t.id) t.id = newTxId(); });
-financeAvailable = round2(financeBase + txSum());
+transactions.forEach(t=>{ if(!t.id) t.id = 't'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); });
+function newTxId(){ return 't'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
 function saveFinance(){ try{ localStorage.setItem('mc_finance_v2', JSON.stringify({ avail:financeAvailable, base:financeBase, tx:transactions })); }catch(e){} }
-function escTx(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function parseMoney(str){
-  let v = String(str==null?'':str).replace(/R\$|\s/g,'');
-  if(v.indexOf(',')>=0) v = v.replace(/\./g,'').replace(',','.');
-  const n = parseFloat(v);
-  return isNaN(n) ? NaN : n;
-}
-function moneyField(n){ return Math.abs(n).toFixed(2).replace('.',','); }
-function removeGoalTx(goal){
-  const i = transactions.findIndex(t=>t.id===goal.txId);
-  if(i>=0){ transactions.splice(i,1); renderFinanceCard(); }
-}
 function fmtBRL(n){
   return (n<0?'-':'') + 'R$ ' + Math.abs(n).toLocaleString('pt-BR',{minimumFractionDigits:2, maximumFractionDigits:2});
 }
@@ -2876,7 +2918,7 @@ let moneyHidden = false;
 try{ moneyHidden = localStorage.getItem('mc_money_hidden') === '1'; }catch(e){}
 function maskMoney(str){ return moneyHidden ? '••••••' : str; }
 function renderFinanceCard(){
-  financeAvailable = round2(financeBase + txSum());
+  financeAvailable = Math.round((financeBase + transactions.reduce((a,t)=>a+(t.amount||0),0))*100)/100;
   saveFinance();
   const entradas = transactions.filter(t=>t.amount>0).reduce((s,t)=>s+t.amount,0);
   const despesas = Math.abs(transactions.filter(t=>t.amount<0).reduce((s,t)=>s+t.amount,0));
@@ -2888,123 +2930,125 @@ function renderFinanceCard(){
   document.getElementById('donutRing').style.strokeDashoffset = 245 - (245*Math.max(0,Math.min(100,savingsPct))/100);
   const list = document.getElementById('txList');
   list.innerHTML = transactions.slice(-3).reverse().map(t=>
-    `<div class="tx-row tx-click" data-txid="${t.id}" title="Toque para editar"><span class="tx-name">${escTx(t.name)}</span><span class="tx-amt ${t.amount>=0?'in':'out'}">${maskMoney((t.amount>=0?'+':'')+fmtBRL(t.amount))} ✎</span></div>`
+    `<div class="tx-row" data-txid="${mEsc(t.id)}" title="Toque para editar" style="cursor:pointer;"><span class="tx-name">${mEsc(t.name)}</span><span class="tx-amt ${t.amount>=0?'in':'out'}">${maskMoney((t.amount>=0?'+':'')+fmtBRL(t.amount))}</span></div>`
   ).join('');
+  const mb = document.getElementById('finModalBalance'); if(mb) mb.textContent = fmtBRL(financeAvailable);
   const eyeBtn = document.getElementById('toggleMoneyBtn');
   if(eyeBtn) eyeBtn.textContent = moneyHidden ? '🙈' : '👁';
   if(typeof renderQuickInfo === 'function') renderQuickInfo();
 }
-document.getElementById('txList').addEventListener('click', e=>{
-  const r = e.target.closest('[data-txid]');
-  if(r) openFinanceModal(r.dataset.txid);
-});
 document.getElementById('toggleMoneyBtn').addEventListener('click', ()=>{
   moneyHidden = !moneyHidden;
   try{ localStorage.setItem('mc_money_hidden', moneyHidden ? '1':'0'); }catch(e){}
   renderFinanceCard();
 });
-function financeModalHtml(editId){
-  const inp = 'background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:10px 12px; color:var(--tx-hi); font-size:13px;';
-  const rows = transactions.slice().reverse().map(t=>{
-    if(t.id===editId){
-      return `<div style="padding:12px 0; border-bottom:1px solid var(--border);">
-        <input class="tx-edit-in" type="text" id="editTxName" value="${escTx(t.name)}" placeholder="Descrição">
-        <div style="display:flex; gap:8px; margin-top:8px;">
-          <input class="tx-edit-in" type="text" inputmode="decimal" id="editTxAmount" value="${moneyField(t.amount)}" placeholder="Valor" style="flex:1;">
-          <select id="editTxType" style="${inp} max-width:110px;"><option value="in" ${t.amount>=0?'selected':''}>Entrada</option><option value="out" ${t.amount<0?'selected':''}>Despesa</option></select>
-        </div>
-        <div style="display:flex; gap:8px; margin-top:8px;">
-          <button class="ghost-btn primary" id="saveTxBtn" style="width:auto; padding:10px 16px;">Salvar</button>
-          <button class="ghost-btn" id="cancelTxBtn" style="width:auto; padding:10px 16px;">Cancelar</button>
-        </div></div>`;
-    }
-    return `<div class="tx-row" style="padding:9px 0; border-bottom:1px solid var(--border); align-items:center; gap:8px;"><span class="tx-name" style="flex:1;">${escTx(t.name)}</span><span class="tx-amt ${t.amount>=0?'in':'out'}">${t.amount>=0?'+':''}${fmtBRL(t.amount)}</span><span class="work-mini-btn" data-tx-edit="${t.id}" title="Editar" style="opacity:.8;">✎</span><span class="work-mini-btn" data-tx-del="${t.id}" title="Apagar" style="opacity:.8;">✕</span></div>`;
-  }).join('');
+function financeModalHtml(){
+  const rows = transactions.slice().reverse().map(t=>`<div class="fn-row" data-id="${mEsc(t.id)}">
+      <input class="fn-name" data-f="name" value="${mEsc(t.name)}" placeholder="Descrição">
+      <input class="fn-amt" data-f="amt" type="number" inputmode="decimal" step="0.01" value="${Math.abs(t.amount)}" title="Valor em R$">
+      <span class="fn-sign ${t.amount>=0?'in':'out'}" data-act="flip" title="Toque para trocar entrada/despesa">${t.amount>=0?'＋':'−'}</span>
+      <span class="fn-del" data-act="del" title="Apagar">🗑</span>
+    </div>`).join('');
   return `
-    <div class="modal-form-row">
-      <label>Nova transação</label>
-      <input type="text" id="newTxName" placeholder="Descrição (ex: Freelance)">
+    <div class="fn-balance"><span>Saldo disponível</span><b id="finModalBalance">${fmtBRL(financeAvailable)}</b></div>
+
+    <div class="fn-title">Nova transação</div>
+    <input class="fn-name" id="newTxName" placeholder="Descrição (ex: Salário, Mercado)" style="width:100%;">
+    <div class="fn-newline">
+      <input class="fn-amt" id="newTxAmount" type="number" inputmode="decimal" step="0.01" placeholder="Valor (R$)">
+      <button class="ghost-btn primary" id="addInBtn">＋ Entrada</button>
+      <button class="ghost-btn" id="addOutBtn">− Despesa</button>
     </div>
-    <div style="display:flex; gap:10px; margin-bottom:14px;">
-      <input type="text" inputmode="decimal" id="newTxAmount" placeholder="Valor" style="flex:1; min-width:0; ${inp}">
-      <select id="newTxType" style="min-width:0; max-width:110px; ${inp}">
-        <option value="in">Entrada</option>
-        <option value="out">Despesa</option>
-      </select>
-      <button class="ghost-btn primary" id="addTxBtn" style="width:auto; padding:10px 16px;">+ Add</button>
-    </div>
-    <div id="txFullList">${rows}</div>
-    <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
-      <div class="finance-mini-label" style="margin-bottom:6px;">Saldo de antes das transações</div>
-      <div style="display:flex; gap:10px;">
-        <input type="text" inputmode="decimal" id="baseInput" value="${(financeBase<0?'-':'')+moneyField(financeBase)}" style="flex:1; min-width:0; ${inp}">
-        <button class="ghost-btn" id="saveBaseBtn" style="width:auto; padding:10px 16px;">Salvar</button>
-      </div>
-      <div class="finance-mini-label" style="margin-top:6px;">Saldo disponível = este valor + entradas − despesas.</div>
-    </div>
+
+    <div class="fn-title" style="margin-top:20px;">Suas transações</div>
+    <div class="ff-note" style="margin:0 0 8px;">Toque no nome ou no valor para editar. O ＋/− troca entrada e despesa. A lixeira apaga.</div>
+    <div id="txFullList">${rows || '<div class="diet-empty">Nenhuma transação ainda.</div>'}</div>
+
+    <div class="fn-title" style="margin-top:20px;">Dinheiro que eu já tinha</div>
+    <div class="ff-note" style="margin:0 0 8px;">Valor que você tinha antes de começar a anotar. O saldo disponível = este valor + entradas − despesas.</div>
+    <input class="fn-amt" id="finBase" type="number" inputmode="decimal" step="0.01" value="${financeBase}" style="width:100%;">
   `;
 }
-function openFinanceModal(editId){
-  if(typeof editId !== 'string') editId = null;
-  openModal('💰 Finanças', financeModalHtml(editId));
-  const $ = id => document.getElementById(id);
-  $('addTxBtn').addEventListener('click', ()=>{
-    const name = $('newTxName').value.trim();
-    const val = parseMoney($('newTxAmount').value);
-    const type = $('newTxType').value;
-    if(!name || isNaN(val) || val<=0){ showToast('Preencha nome e valor'); return; }
-    transactions.push({ id:newTxId(), name, amount: type==='in' ? val : -val });
+function openFinanceModal(focusId){
+  openModal('💰 Finanças', financeModalHtml());
+  if(typeof focusId === 'string'){
+    setTimeout(()=>{
+      const el = document.querySelector('.fn-row[data-id="'+focusId+'"] .fn-amt');
+      if(el){ el.scrollIntoView({ block:'center' }); el.focus(); el.select(); }
+    }, 60);
+  }
+  function addTx(sign){
+    const name = document.getElementById('newTxName').value.trim();
+    const val = parseFloat(String(document.getElementById('newTxAmount').value).replace(',','.'));
+    if(!name || isNaN(val) || val<=0){ showToast('Preencha a descrição e o valor'); return; }
+    transactions.push({ id:newTxId(), name, amount: sign * val });
     renderFinanceCard();
     openFinanceModal();
-    showToast('✓ Transação adicionada');
-  });
-  $('saveBaseBtn').addEventListener('click', ()=>{
-    const v = parseMoney($('baseInput').value);
-    if(isNaN(v)){ showToast('Digite um valor válido'); return; }
-    financeBase = round2(v);
+    showToast(sign > 0 ? '✓ Entrada adicionada' : '✓ Despesa adicionada');
+  }
+  document.getElementById('addInBtn').addEventListener('click', ()=> addTx(1));
+  document.getElementById('addOutBtn').addEventListener('click', ()=> addTx(-1));
+  document.getElementById('finBase').addEventListener('change', e=>{
+    const v = parseFloat(String(e.target.value).replace(',','.'));
+    if(isNaN(v)){ e.target.value = financeBase; return; }
+    financeBase = v;
     renderFinanceCard();
-    openFinanceModal();
-    showToast('✓ Saldo atualizado');
   });
-  if(editId){
-    $('cancelTxBtn').addEventListener('click', ()=> openFinanceModal());
-    $('saveTxBtn').addEventListener('click', ()=>{
-      const t = transactions.find(x=>x.id===editId); if(!t) return;
-      const name = $('editTxName').value.trim();
-      const val = parseMoney($('editTxAmount').value);
-      const type = $('editTxType').value;
-      if(!name || isNaN(val) || val<=0){ showToast('Preencha nome e valor'); return; }
-      t.name = name;
-      t.amount = round2(type==='in' ? val : -val);
-      const g = (typeof workGoals!=='undefined') ? workGoals.find(x=>x.txId===editId) : null;
-      if(g){
-        if(t.amount>0){ g.earned = t.amount; }
-        else { g.done=false; g.earned=0; g.txId=null; g.txIndex=-1; }
-        renderWorkGoals();
-      }
+  const list = document.getElementById('txFullList');
+  const rowTx = el => { const r = el.closest('.fn-row'); return r ? transactions.find(t=>t.id === r.dataset.id) : null; };
+  list.addEventListener('change', e=>{
+    const f = e.target.dataset && e.target.dataset.f; if(!f) return;
+    const tx = rowTx(e.target); if(!tx) return;
+    if(f==='name'){ tx.name = e.target.value.trim() || 'Sem descrição'; e.target.value = tx.name; }
+    else {
+      const v = Math.abs(parseFloat(String(e.target.value).replace(',','.')));
+      if(isNaN(v)){ e.target.value = Math.abs(tx.amount); return; }
+      tx.amount = (tx.amount < 0 ? -v : v);
+      e.target.value = v;
+    }
+    renderFinanceCard();
+  });
+  list.addEventListener('click', async e=>{
+    const act = e.target.closest('[data-act]'); if(!act) return;
+    const tx = rowTx(act); if(!tx) return;
+    if(act.dataset.act === 'flip'){
+      tx.amount = -tx.amount;
       renderFinanceCard();
       openFinanceModal();
-      showToast('✓ Transação atualizada');
-    });
-    setTimeout(()=>{ const i=$('editTxAmount'); if(i){ i.focus(); i.select(); } }, 50);
-  }
-  $('txFullList').addEventListener('click', e=>{
-    const ed = e.target.closest('[data-tx-edit]');
-    if(ed){ openFinanceModal(ed.dataset.txEdit); return; }
-    const del = e.target.closest('[data-tx-del]');
-    if(del){
-      const t = transactions.find(x=>x.id===del.dataset.txDel); if(!t) return;
-      if(!confirm('Apagar "'+t.name+'"?')) return;
-      transactions = transactions.filter(x=>x.id!==t.id);
-      const g = (typeof workGoals!=='undefined') ? workGoals.find(x=>x.txId===t.id) : null;
-      if(g){ g.done=false; g.earned=0; g.txId=null; g.txIndex=-1; renderWorkGoals(); }
+      return;
+    }
+    if(act.dataset.act === 'del'){
+      if(!(await mcConfirm('Apagar "'+tx.name+'" ('+fmtBRL(tx.amount)+')?'))) return;
+      transactions = transactions.filter(t=>t.id !== tx.id);
+      // se veio de um objetivo de "Ganhar dinheiro", desmarca o objetivo
+      let touched = false;
+      workGoals.forEach(g=>{ if(g.txId === tx.id){ g.done = false; g.earned = 0; g.txIndex = -1; g.txId = null; touched = true; } });
       renderFinanceCard();
+      if(touched && typeof renderWorkGoals === 'function') renderWorkGoals();
       openFinanceModal();
       showToast('Transação apagada');
     }
   });
 }
-document.getElementById('financeAllBtn').addEventListener('click', ()=>openFinanceModal());
+document.getElementById('financeAllBtn').addEventListener('click', ()=> openFinanceModal());
+document.getElementById('txList').addEventListener('click', e=>{
+  const row = e.target.closest('.tx-row'); if(!row || !row.dataset.txid) return;
+  openFinanceModal(row.dataset.txid);
+});
+const finAvailEl = document.getElementById('financeAvailable');
+finAvailEl.style.cursor = 'pointer';
+finAvailEl.title = 'Toque para ajustar o saldo';
+finAvailEl.addEventListener('click', async ()=>{
+  const raw = await mcPrompt('Quanto você tem disponível agora (R$)?\nO app ajusta o "dinheiro que eu já tinha" para o saldo ficar certo.', String(financeAvailable));
+  if(raw === null) return;
+  const txt = String(raw).trim().replace(/^R\$\s*/i,'');
+  const v2 = txt.includes(',') ? parseFloat(txt.replace(/\./g,'').replace(',','.')) : parseFloat(txt);
+  if(isNaN(v2)){ showToast('Valor inválido'); return; }
+  const soma = transactions.reduce((a,t)=>a+(t.amount||0),0);
+  financeBase = Math.round((v2 - soma)*100)/100;
+  renderFinanceCard();
+  showToast('✓ Saldo ajustado para '+fmtBRL(financeAvailable));
+});
 renderFinanceCard();
 
 // ============ GANHAR DINHEIRO (work goals, linked to finance) ============
@@ -3045,7 +3089,7 @@ try{
   const savedWG = JSON.parse(localStorage.getItem('mc_workgoals_v2') || 'null');
   if(Array.isArray(savedWG)) workGoals = savedWG;
 }catch(e){}
-workGoals.forEach(g=>{ if(!g.txId && g.done && g.txIndex>=0 && transactions[g.txIndex]) g.txId = transactions[g.txIndex].id; });
+workGoals.forEach(g=>{ if(g.done && g.txIndex >= 0 && !g.txId && transactions[g.txIndex]) g.txId = transactions[g.txIndex].id; });
 function saveWorkGoals(){ try{ localStorage.setItem('mc_workgoals_v2', JSON.stringify(workGoals)); }catch(e){} }
 function renderWorkGoals(){
   saveWorkGoals();
@@ -3080,11 +3124,11 @@ function renderWorkGoals(){
   document.getElementById('workTotalAmt').textContent = fmtBRL(totalEarned);
 
   list.querySelectorAll('.work-check').forEach(chk=>{
-    chk.addEventListener('click', ()=>{
+    chk.addEventListener('click', async ()=>{
       const id = +chk.dataset.id;
       const goal = workGoals.find(g=>g.id===id);
       if(!goal.done){
-        const raw = prompt('Quanto você ganhou com "'+goal.title+'"? (em R$)');
+        const raw = (await mcPrompt('Quanto você ganhou com "'+goal.title+'"? (em R$)'));
         if(raw === null) return;
         const val = parseFloat(raw.replace(',','.'));
         if(isNaN(val) || val<=0){ showToast('Digite um valor válido'); return; }
@@ -3093,16 +3137,16 @@ function renderWorkGoals(){
         const newTx = { id:newTxId(), name: goal.title, amount: val };
         transactions.push(newTx);
         goal.txId = newTx.id;
-        goal.txIndex = -1;
+        goal.txIndex = transactions.length - 1;
         renderFinanceCard();
         bumpXp(15);
         showToast('🎉 +'+fmtBRL(val)+' lançado nas finanças! +15 XP');
       } else {
-        removeGoalTx(goal);
+        const ti = transactions.findIndex(t=>t.id === goal.txId);
+        if(ti >= 0){ transactions.splice(ti, 1); renderFinanceCard(); }
         goal.done = false;
         goal.earned = 0;
-        goal.txId = null;
-        goal.txIndex = -1;
+        goal.txIndex = -1; goal.txId = null;
         showToast('Desmarcado');
       }
       renderWorkGoals();
@@ -3126,12 +3170,12 @@ function renderWorkGoals(){
     });
   });
   list.querySelectorAll('.work-mini-btn[data-act="edit"]').forEach(btn=>{
-    btn.addEventListener('click', e=>{
+    btn.addEventListener('click', async e=>{
       e.stopPropagation();
       const goal = workGoals.find(g=>g.id===+btn.dataset.id);
-      const newTitle = prompt('Editar título do objetivo:', goal.title);
+      const newTitle = (await mcPrompt('Editar título do objetivo:', goal.title));
       if(newTitle === null) return;
-      const newStepsRaw = prompt('Editar passos (separe cada etapa com ";"):', goal.steps.join('; '));
+      const newStepsRaw = (await mcPrompt('Editar passos (separe cada etapa com ";"):', goal.steps.join('; ')));
       if(newStepsRaw === null) return;
       goal.title = newTitle.trim() || goal.title;
       const newSteps = newStepsRaw.split(';').map(s=>s.trim()).filter(Boolean);
@@ -3142,12 +3186,13 @@ function renderWorkGoals(){
     });
   });
   list.querySelectorAll('.work-mini-btn[data-act="del"]').forEach(btn=>{
-    btn.addEventListener('click', e=>{
+    btn.addEventListener('click', async e=>{
       e.stopPropagation();
       const gid = +btn.dataset.id;
       const goal = workGoals.find(g=>g.id===gid);
-      if(!confirm('Excluir o objetivo "'+goal.title+'"?')) return;
-      if(goal.done) removeGoalTx(goal);
+      if(!(await mcConfirm('Excluir o objetivo "'+goal.title+'"?'))) return;
+      const ti2 = transactions.findIndex(t=>t.id === goal.txId);
+      if(goal.done && ti2 >= 0){ transactions.splice(ti2,1); renderFinanceCard(); }
       workGoals = workGoals.filter(g=>g.id!==gid);
       renderWorkGoals();
       showToast('Objetivo removido');
@@ -3156,10 +3201,10 @@ function renderWorkGoals(){
 }
 renderWorkGoals();
 
-document.getElementById('addWorkGoalBtn').addEventListener('click', ()=>{
-  const title = prompt('Descreva o objetivo (ex: "Vender bolo encomendado"):');
+document.getElementById('addWorkGoalBtn').addEventListener('click', async ()=>{
+  const title = (await mcPrompt('Descreva o objetivo (ex: "Vender bolo encomendado"):'));
   if(!title || !title.trim()) return;
-  const stepsRaw = prompt('Passo a passo (separe as etapas com ";"), ou deixe em branco:');
+  const stepsRaw = (await mcPrompt('Passo a passo (separe as etapas com ";"), ou deixe em branco:'));
   const steps = stepsRaw && stepsRaw.trim()
     ? stepsRaw.split(';').map(s=>s.trim()).filter(Boolean)
     : ['Planeje como vai fazer isso ainda hoje', 'Execute', 'Receba e registre o valor aqui'];
@@ -3600,7 +3645,7 @@ function renderMedsInline(){
   const box = document.getElementById('medsInline');
   if(!box) return;
   const getMed = el => { const r = el.closest('[data-med-id]'); return r ? medsList.find(m=>String(m.id)===r.dataset.medId) : null; };
-  box.addEventListener('click', e=>{
+  box.addEventListener('click', async e=>{
     const a = e.target.closest('[data-act]'); if(!a) return;
     const act = a.dataset.act;
     if(act==='add'){
@@ -3630,16 +3675,16 @@ function renderMedsInline(){
     } else if(act==='stock'){
       const nome = m.nome;
       const cur = medStock[nome] || {};
-      const raw = prompt('Quantidade em estoque de "'+nome+'" (comprimidos/doses):', cur.estoque!=null?cur.estoque:'');
+      const raw = (await mcPrompt('Quantidade em estoque de "'+nome+'" (comprimidos/doses):', cur.estoque!=null?cur.estoque:''));
       if(raw===null) return;
       const qtd = parseInt(raw,10);
       if(isNaN(qtd) || qtd<0){ showToast('Valor inválido'); return; }
-      const unidade = prompt('Unidade (ex: comprimidos, ml, gotas):', cur.unidade || 'comprimidos') || 'comprimidos';
+      const unidade = (await mcPrompt('Unidade (ex: comprimidos, ml, gotas):', cur.unidade || 'comprimidos')) || 'comprimidos';
       medStock[nome] = { estoque: qtd, unidade: unidade.trim() };
       saveMedStock(); renderMedsInline(); renderHealthPanel();
       showToast('📦 Estoque de "'+nome+'" atualizado');
     } else if(act==='del'){
-      if(!confirm('Excluir "'+(m.nome||'esta medicação')+'"?')) return;
+      if(!(await mcConfirm('Excluir "'+(m.nome||'esta medicação')+'"?'))) return;
       medsList = medsList.filter(x=>x.id!==m.id); saveMedsList(); renderMedsInline(); renderHealthPanel();
     }
   });
@@ -3691,8 +3736,8 @@ function openWorkoutModal(){
       renderHealthPanel();
     });
   });
-  document.getElementById('addExerciseBtn').addEventListener('click', ()=>{
-    const name = prompt('Nome do exercício (ex: "Agachamento 3x12"):');
+  document.getElementById('addExerciseBtn').addEventListener('click', async ()=>{
+    const name = (await mcPrompt('Nome do exercício (ex: "Agachamento 3x12"):'));
     if(!name || !name.trim()) return;
     workoutList.push(name.trim());
     saveWorkoutList();
@@ -3752,8 +3797,8 @@ async function searchFoodCalories(query){
     return [];
   }
 }
-function askCaloriesManually(name, category){
-  const kcalRaw = prompt('Não encontramos automaticamente. Quantas calorias tem "'+name+'"?');
+async function askCaloriesManually(name, category){
+  const kcalRaw = (await mcPrompt('Não encontramos automaticamente. Quantas calorias tem "'+name+'"?'));
   const kcal = parseInt(kcalRaw, 10);
   if(isNaN(kcal) || kcal<=0){ showToast('Valor inválido'); return; }
   healthState.caloriasMeals.push({ name, kcal, protein:0, carb:0, fat:0, category: category || 'Outro' });
@@ -4440,10 +4485,10 @@ function renderHealthPanel(){
     });
   });
   grid.querySelectorAll('.health-edit-btn').forEach(btn=>{
-    btn.addEventListener('click', e=>{
+    btn.addEventListener('click', async e=>{
       e.stopPropagation();
       if(btn.dataset.edit === 'agua'){
-        const raw = prompt('Total de água hoje (ml):', healthState.agua);
+        const raw = (await mcPrompt('Total de água hoje (ml):', healthState.agua));
         if(raw === null) return;
         const ml = parseInt(raw, 10);
         if(isNaN(ml) || ml<0){ showToast('Valor inválido'); return; }
@@ -4460,7 +4505,7 @@ function renderHealthPanel(){
       if(action === 'calorias'){
         openDietModal();
       } else if(action === 'peso'){
-        const raw = prompt('Seu peso hoje (kg):');
+        const raw = (await mcPrompt('Seu peso hoje (kg):'));
         if(raw === null) return; // cancelou — não mostra erro
         const cleaned = raw.trim().replace(/\s/g,'').replace(',', '.');
         const kg = parseFloat(cleaned);
@@ -4472,7 +4517,7 @@ function renderHealthPanel(){
       } else if(action === 'humor'){
         document.getElementById('writeDiaryBtn').click();
       } else if(action === 'pressao'){
-        const raw = prompt('Sua pressão (ex: 120/80):');
+        const raw = (await mcPrompt('Sua pressão (ex: 120/80):'));
         if(!raw || !raw.trim()) return;
         healthState.pressao = raw.trim();
         saveHealthState(); renderHealthPanel(); bumpXp(5);
@@ -4662,11 +4707,11 @@ function openSettingsModal(){
     const file = e.target.files && e.target.files[0];
     if(!file) return;
     const reader = new FileReader();
-    reader.onload = ()=>{
+    reader.onload = async ()=>{
       let parsed = null;
       try{ parsed = JSON.parse(reader.result); }catch(err){}
       if(!parsed || parsed.app !== 'meu-cantinho' || !parsed.data || typeof parsed.data !== 'object'){ showToast('Arquivo de backup inválido'); return; }
-      if(!confirm('Isso vai substituir os dados deste aparelho pelos do backup ('+Object.keys(parsed.data).length+' itens). Continuar?')) return;
+      if(!(await mcConfirm('Isso vai substituir os dados deste aparelho pelos do backup ('+Object.keys(parsed.data).length+' itens). Continuar?'))) return;
       try{
         const old = [];
         for(let i=0;i<localStorage.length;i++){ const k = localStorage.key(i); if(k && k.startsWith('mc_')) old.push(k); }
@@ -4722,7 +4767,7 @@ const SITE_INDEX = [
   { keys:['calendário','calendario','agenda','evento'], label:'📅 Calendário', action:openCalendarModal },
   { keys:['hábito','habito','hábitos','habitos'], label:'◎ Hábitos', action:()=>{ closeModal(); scrollToSection('sectionHabitos'); } },
   { keys:['meta','metas','objetivo'], label:'🎯 Metas do mês', action:openGoalsModal },
-  { keys:['finança','financa','finanças','dinheiro','gasto','extrato'], label:'$ Finanças', action:()=>openFinanceModal() },
+  { keys:['finança','financa','finanças','dinheiro','gasto','extrato'], label:'$ Finanças', action:openFinanceModal },
   { keys:['nota','notas','anotação'], label:'▤ Notas rápidas', action:openNotesModal },
   { keys:['música','musica','player','tocar'], label:'♫ Música', action:()=>{ closeModal(); scrollToSection('sectionMusica'); } },
   { keys:['clima','tempo','previsão','previsao','chuva'], label:'☁ Clima', action:openWeatherModal },
@@ -4749,7 +4794,7 @@ function runSearch(q){
     if(el.textContent.toLowerCase().includes(q)) results.push({label:'◎ Hábito: '+el.textContent, action:()=>{ closeModal(); scrollToSection('sectionHabitos'); }});
   });
   todaySchedule.forEach(it=>{ if(it.name.toLowerCase().includes(q)) results.push({label:'📅 '+it.name, action:()=>{ closeModal(); scrollToSection('sectionHoje'); }}); });
-  transactions.forEach(t=>{ if(t.name.toLowerCase().includes(q)) results.push({label:'💰 Transação: '+t.name, action:()=>openFinanceModal()}); });
+  transactions.forEach(t=>{ if(t.name.toLowerCase().includes(q)) results.push({label:'💰 Transação: '+t.name, action:openFinanceModal}); });
   medsList.forEach(m=>{ if(m.nome.toLowerCase().includes(q)) results.push({label:'💊 '+m.nome, action:openMedsModal}); });
   let notes = ''; try{ notes = localStorage.getItem('mc_quicknotes') || ''; }catch(e){}
   if(notes.toLowerCase().includes(q)) results.push({label:'▤ Encontrado em Notas rápidas', action:openNotesModal});
@@ -5191,7 +5236,7 @@ function renderQuickInfo(){
   document.getElementById('qClima').addEventListener('click', openWeatherModal);
   document.getElementById('qHumor').addEventListener('click', ()=> document.getElementById('writeDiaryBtn').click());
   document.getElementById('qLeitura').addEventListener('click', openReadingModal);
-  document.getElementById('qFinancas').addEventListener('click', ()=>openFinanceModal());
+  document.getElementById('qFinancas').addEventListener('click', openFinanceModal);
   document.getElementById('qTarefas').addEventListener('click', openTasksModal);
   document.getElementById('qFoco').addEventListener('click', ()=> scrollToSection('sectionHoje'));
   document.getElementById('qMusica').addEventListener('click', ()=> scrollToSection('sectionMusica'));
@@ -5361,12 +5406,12 @@ function renderRoutine(){
     btn.addEventListener('click', e=>{ e.stopPropagation(); openWeeklyScheduleModal(btn.dataset.editSchedule); });
   });
   list.querySelectorAll('[data-edit]').forEach(btn=>{
-    btn.addEventListener('click', e=>{
+    btn.addEventListener('click', async e=>{
       e.stopPropagation();
       const item = routineTemplate.find(x=>x.id===+btn.dataset.edit);
-      const name = prompt('Nome do item:', item.name);
+      const name = (await mcPrompt('Nome do item:', item.name));
       if(name===null) return;
-      const cat = prompt('Categoria ('+ROUTINE_CATEGORIES.join(' / ')+'):', item.category);
+      const cat = (await mcPrompt('Categoria ('+ROUTINE_CATEGORIES.join(' / ')+'):', item.category));
       if(cat===null) return;
       item.name = name.trim()||item.name;
       const matched = ROUTINE_CATEGORIES.find(c=>c.toLowerCase()===cat.toLowerCase().trim());
@@ -5376,10 +5421,10 @@ function renderRoutine(){
     });
   });
   list.querySelectorAll('[data-del]').forEach(btn=>{
-    btn.addEventListener('click', e=>{
+    btn.addEventListener('click', async e=>{
       e.stopPropagation();
       const id = +btn.dataset.del;
-      if(!confirm('Excluir este item da rotina?')) return;
+      if(!(await mcConfirm('Excluir este item da rotina?'))) return;
       routineTemplate = routineTemplate.filter(x=>x.id!==id);
       delete routineDone[id];
       saveRoutineTemplate(); saveRoutineDone();
@@ -5387,10 +5432,10 @@ function renderRoutine(){
     });
   });
 }
-document.getElementById('addRoutineBtn').addEventListener('click', ()=>{
-  const name = prompt('Nome do novo item da rotina:');
+document.getElementById('addRoutineBtn').addEventListener('click', async ()=>{
+  const name = (await mcPrompt('Nome do novo item da rotina:'));
   if(!name || !name.trim()) return;
-  const catRaw = prompt('Categoria ('+ROUTINE_CATEGORIES.join(' / ')+'):', 'Casa') || 'Casa';
+  const catRaw = (await mcPrompt('Categoria ('+ROUTINE_CATEGORIES.join(' / ')+'):', 'Casa')) || 'Casa';
   const matched = ROUTINE_CATEGORIES.find(c=>c.toLowerCase()===catRaw.toLowerCase().trim());
   routineTemplate.push({ id:Date.now(), name:name.trim(), category: matched || catRaw.trim() });
   saveRoutineTemplate();
@@ -5569,8 +5614,8 @@ function openShoppingListModal(){
       openShoppingListModal();
     });
   });
-  document.getElementById('addShoppingBtn').addEventListener('click', ()=>{
-    const name = prompt('O que você precisa comprar?');
+  document.getElementById('addShoppingBtn').addEventListener('click', async ()=>{
+    const name = (await mcPrompt('O que você precisa comprar?'));
     if(!name || !name.trim()) return;
     shoppingList.push({ name:name.trim(), done:false });
     saveShoppingList();
@@ -5602,34 +5647,34 @@ function renderPortfolio(){
   wirePortfolioActions();
 }
 function wirePortfolioActions(){
-  document.getElementById('addPortfolioBtn').addEventListener('click', ()=>{
-    const title = prompt('Nome do projeto/site/app/e-book/arte:');
+  document.getElementById('addPortfolioBtn').addEventListener('click', async ()=>{
+    const title = (await mcPrompt('Nome do projeto/site/app/e-book/arte:'));
     if(!title || !title.trim()) return;
-    const type = (prompt('Tipo (site, app, ebook, arte, outro):', 'site') || 'outro').toLowerCase().trim();
-    const link = prompt('Link (opcional):', '') || '';
-    const desc = prompt('Descrição curta (opcional):', '') || '';
+    const type = ((await mcPrompt('Tipo (site, app, ebook, arte, outro):', 'site')) || 'outro').toLowerCase().trim();
+    const link = (await mcPrompt('Link (opcional):', '')) || '';
+    const desc = (await mcPrompt('Descrição curta (opcional):', '')) || '';
     portfolioItems.push({ id:Date.now(), title:title.trim(), type, link:link.trim(), desc:desc.trim() });
     savePortfolio();
     renderPortfolio();
     showToast('✓ Projeto adicionado ao portfólio');
   });
   document.querySelectorAll('#portfolioGrid .sl-mini-btn[data-act="edit"]').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
+    btn.addEventListener('click', async ()=>{
       const item = portfolioItems.find(p=>p.id===+btn.dataset.id);
-      const title = prompt('Nome:', item.title);
+      const title = (await mcPrompt('Nome:', item.title));
       if(title===null) return;
-      const type = prompt('Tipo (site, app, ebook, arte, outro):', item.type);
+      const type = (await mcPrompt('Tipo (site, app, ebook, arte, outro):', item.type));
       if(type===null) return;
-      const link = prompt('Link:', item.link);
-      const desc = prompt('Descrição:', item.desc);
+      const link = (await mcPrompt('Link:', item.link));
+      const desc = (await mcPrompt('Descrição:', item.desc));
       item.title = title.trim()||item.title; item.type = (type||item.type).toLowerCase().trim();
       item.link = (link||'').trim(); item.desc = (desc||'').trim();
       savePortfolio(); renderPortfolio();
     });
   });
   document.querySelectorAll('#portfolioGrid .sl-mini-btn[data-act="del"]').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      if(!confirm('Excluir este item do portfólio?')) return;
+    btn.addEventListener('click', async ()=>{
+      if(!(await mcConfirm('Excluir este item do portfólio?'))) return;
       portfolioItems = portfolioItems.filter(p=>p.id!==+btn.dataset.id);
       savePortfolio(); renderPortfolio();
     });
@@ -5707,33 +5752,33 @@ function renderResumeExperiences(){
   ).join('');
   html += `<div class="sl-add-card" id="addResumeExpBtn">+ Adicionar experiência</div>`;
   grid.innerHTML = html;
-  document.getElementById('addResumeExpBtn').addEventListener('click', ()=>{
-    const cargo = prompt('Cargo/função:');
+  document.getElementById('addResumeExpBtn').addEventListener('click', async ()=>{
+    const cargo = (await mcPrompt('Cargo/função:'));
     if(!cargo || !cargo.trim()) return;
-    const empresa = prompt('Empresa:', '') || '';
-    const periodo = prompt('Período (ex: 2023 – atual):', '') || '';
-    const desc = prompt('Descrição curta (opcional):', '') || '';
+    const empresa = (await mcPrompt('Empresa:', '')) || '';
+    const periodo = (await mcPrompt('Período (ex: 2023 – atual):', '')) || '';
+    const desc = (await mcPrompt('Descrição curta (opcional):', '')) || '';
     resumeExperiences.push({ id:Date.now(), cargo:cargo.trim(), empresa:empresa.trim(), periodo:periodo.trim(), desc:desc.trim() });
     saveResumeExperiences();
     renderResumeExperiences();
     bumpCareerXp(25);
   });
   grid.querySelectorAll('.sl-mini-btn[data-act="edit"]').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
+    btn.addEventListener('click', async ()=>{
       const item = resumeExperiences.find(p=>p.id===+btn.dataset.id);
-      const cargo = prompt('Cargo/função:', item.cargo);
+      const cargo = (await mcPrompt('Cargo/função:', item.cargo));
       if(cargo===null) return;
-      const empresa = prompt('Empresa:', item.empresa);
-      const periodo = prompt('Período:', item.periodo);
-      const desc = prompt('Descrição:', item.desc);
+      const empresa = (await mcPrompt('Empresa:', item.empresa));
+      const periodo = (await mcPrompt('Período:', item.periodo));
+      const desc = (await mcPrompt('Descrição:', item.desc));
       item.cargo = cargo.trim()||item.cargo; item.empresa = (empresa||'').trim();
       item.periodo = (periodo||'').trim(); item.desc = (desc||'').trim();
       saveResumeExperiences(); renderResumeExperiences();
     });
   });
   grid.querySelectorAll('.sl-mini-btn[data-act="del"]').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      if(!confirm('Excluir esta experiência?')) return;
+    btn.addEventListener('click', async ()=>{
+      if(!(await mcConfirm('Excluir esta experiência?'))) return;
       resumeExperiences = resumeExperiences.filter(p=>p.id!==+btn.dataset.id);
       saveResumeExperiences(); renderResumeExperiences();
     });
@@ -5757,33 +5802,33 @@ function renderResumeCourses(){
   ).join('');
   html += `<div class="sl-add-card" id="addResumeCourseBtn">+ Adicionar curso</div>`;
   grid.innerHTML = html;
-  document.getElementById('addResumeCourseBtn').addEventListener('click', ()=>{
-    const curso = prompt('Nome do curso/certificação:');
+  document.getElementById('addResumeCourseBtn').addEventListener('click', async ()=>{
+    const curso = (await mcPrompt('Nome do curso/certificação:'));
     if(!curso || !curso.trim()) return;
-    const instituicao = prompt('Instituição:', '') || '';
-    const ano = prompt('Ano de conclusão:', '') || '';
-    const carga = prompt('Carga horária (opcional):', '') || '';
+    const instituicao = (await mcPrompt('Instituição:', '')) || '';
+    const ano = (await mcPrompt('Ano de conclusão:', '')) || '';
+    const carga = (await mcPrompt('Carga horária (opcional):', '')) || '';
     resumeCourses.push({ id:Date.now(), curso:curso.trim(), instituicao:instituicao.trim(), ano:ano.trim(), carga:carga.trim() });
     saveResumeCourses();
     renderResumeCourses();
     bumpCareerXp(20);
   });
   grid.querySelectorAll('.sl-mini-btn[data-act="edit"]').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
+    btn.addEventListener('click', async ()=>{
       const item = resumeCourses.find(p=>p.id===+btn.dataset.id);
-      const curso = prompt('Curso:', item.curso);
+      const curso = (await mcPrompt('Curso:', item.curso));
       if(curso===null) return;
-      const instituicao = prompt('Instituição:', item.instituicao);
-      const ano = prompt('Ano:', item.ano);
-      const carga = prompt('Carga horária:', item.carga);
+      const instituicao = (await mcPrompt('Instituição:', item.instituicao));
+      const ano = (await mcPrompt('Ano:', item.ano));
+      const carga = (await mcPrompt('Carga horária:', item.carga));
       item.curso = curso.trim()||item.curso; item.instituicao = (instituicao||'').trim();
       item.ano = (ano||'').trim(); item.carga = (carga||'').trim();
       saveResumeCourses(); renderResumeCourses();
     });
   });
   grid.querySelectorAll('.sl-mini-btn[data-act="del"]').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      if(!confirm('Excluir este curso?')) return;
+    btn.addEventListener('click', async ()=>{
+      if(!(await mcConfirm('Excluir este curso?'))) return;
       resumeCourses = resumeCourses.filter(p=>p.id!==+btn.dataset.id);
       saveResumeCourses(); renderResumeCourses();
     });
@@ -5885,7 +5930,7 @@ function renderMaintenance(){
     const st = c && sEl && c.steps.find(x=>x.id===sEl.dataset.s);
     return { p, c, st };
   }
-  box.addEventListener('click', e=>{
+  box.addEventListener('click', async e=>{
     const actEl = e.target.closest('[data-act]');
     if(!actEl) return;
     const act = actEl.dataset.act;
@@ -5899,7 +5944,7 @@ function renderMaintenance(){
     if(!p) return;
     if(act==='toggle-prod'){ p.collapsed = !p.collapsed; saveMaint(); renderMaintenance(); }
     else if(act==='del-prod'){
-      if(!confirm('Apagar "'+p.name+'" e todos os cards dele?')) return;
+      if(!(await mcConfirm('Apagar "'+p.name+'" e todos os cards dele?'))) return;
       maintProducts = maintProducts.filter(x=>x.id!==p.id); saveMaint(); renderMaintenance();
     }
     else if(act==='add-card'){
@@ -5909,7 +5954,7 @@ function renderMaintenance(){
       renderMaintenance();
     }
     else if(act==='del-card' && c){
-      if(!confirm('Apagar o card "'+c.title+'"?')) return;
+      if(!(await mcConfirm('Apagar o card "'+c.title+'"?'))) return;
       p.cards = p.cards.filter(x=>x.id!==c.id); saveMaint(); renderMaintenance();
     }
     else if(act==='add-step' && c){
@@ -6025,9 +6070,9 @@ function renderPetCareList(){
     });
   });
   wrap.querySelectorAll('[data-del-pet]').forEach(btn=>{
-    btn.addEventListener('click', e=>{
+    btn.addEventListener('click', async e=>{
       e.stopPropagation();
-      if(!confirm('Excluir este cuidado?')) return;
+      if(!(await mcConfirm('Excluir este cuidado?'))) return;
       petCare = petCare.filter(p=>String(p.id)!==btn.dataset.delPet);
       savePetCare(); renderPetCareList();
     });
@@ -6057,10 +6102,10 @@ function openPetCareRegisterModal(id){
     showToast('🐾 '+item.nome+' registrado · +5 XP');
   });
 }
-document.getElementById('addPetCareBtn').addEventListener('click', ()=>{
-  const nome = prompt('Nome do cuidado (ex: Vermífugo, Banho e tosa):');
+document.getElementById('addPetCareBtn').addEventListener('click', async ()=>{
+  const nome = (await mcPrompt('Nome do cuidado (ex: Vermífugo, Banho e tosa):'));
   if(!nome || !nome.trim()) return;
-  const tipoRaw = (prompt('Tipo (vacina, exame ou consulta):', 'vacina') || 'vacina').toLowerCase().trim();
+  const tipoRaw = ((await mcPrompt('Tipo (vacina, exame ou consulta):', 'vacina')) || 'vacina').toLowerCase().trim();
   const tipo = ['vacina','exame','consulta'].includes(tipoRaw) ? tipoRaw : 'consulta';
   petCare.push({ id:Date.now(), nome:nome.trim(), tipo, ultima:null, proxima:null });
   savePetCare();
@@ -6113,8 +6158,8 @@ function openPersonModal(title, person, onSave, onRemove){
     closeModal();
   });
   if(onRemove){
-    document.getElementById('tpRemoveBtn').addEventListener('click', ()=>{
-      if(!confirm('Remover esta pessoa da árvore?')) return;
+    document.getElementById('tpRemoveBtn').addEventListener('click', async ()=>{
+      if(!(await mcConfirm('Remover esta pessoa da árvore?'))) return;
       onRemove();
       closeModal();
     });
@@ -6401,14 +6446,14 @@ function renderDocsVault(){
   }).join('');
   html += `<div class="sl-add-card" id="addDocVaultBtn">+ Adicionar documento</div>`;
   grid.innerHTML = html;
-  document.getElementById('addDocVaultBtn').addEventListener('click', ()=>{
-    const tipo = prompt('Tipo de documento (ex: RG, CPF, CNH, Passaporte, Título de eleitor):');
+  document.getElementById('addDocVaultBtn').addEventListener('click', async ()=>{
+    const tipo = (await mcPrompt('Tipo de documento (ex: RG, CPF, CNH, Passaporte, Título de eleitor):'));
     if(!tipo || !tipo.trim()) return;
-    const numero = prompt('Número:');
+    const numero = (await mcPrompt('Número:'));
     if(!numero || !numero.trim()) return;
-    const orgao = prompt('Órgão emissor (opcional):', '') || '';
-    const validade = prompt('Validade (opcional, formato AAAA-MM-DD):', '') || '';
-    const obs = prompt('Observação (opcional):', '') || '';
+    const orgao = (await mcPrompt('Órgão emissor (opcional):', '')) || '';
+    const validade = (await mcPrompt('Validade (opcional, formato AAAA-MM-DD):', '')) || '';
+    const obs = (await mcPrompt('Observação (opcional):', '')) || '';
     docsVault.push({ id:Date.now(), tipo:tipo.trim(), numero:numero.trim(), orgao:orgao.trim(), validade:validade.trim(), obs:obs.trim(), revealed:false });
     saveDocsVault(); renderDocsVault();
     showToast('✓ Documento salvo no cofre');
@@ -6421,22 +6466,22 @@ function renderDocsVault(){
     });
   });
   grid.querySelectorAll('.sl-mini-btn[data-act="edit"]').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
+    btn.addEventListener('click', async ()=>{
       const item = docsVault.find(p=>p.id===+btn.dataset.id);
-      const tipo = prompt('Tipo:', item.tipo);
+      const tipo = (await mcPrompt('Tipo:', item.tipo));
       if(tipo===null) return;
-      const numero = prompt('Número:', item.numero);
-      const orgao = prompt('Órgão emissor:', item.orgao);
-      const validade = prompt('Validade (AAAA-MM-DD):', item.validade);
-      const obs = prompt('Observação:', item.obs);
+      const numero = (await mcPrompt('Número:', item.numero));
+      const orgao = (await mcPrompt('Órgão emissor:', item.orgao));
+      const validade = (await mcPrompt('Validade (AAAA-MM-DD):', item.validade));
+      const obs = (await mcPrompt('Observação:', item.obs));
       item.tipo = tipo.trim()||item.tipo; item.numero = (numero||item.numero).trim();
       item.orgao = (orgao||'').trim(); item.validade = (validade||'').trim(); item.obs = (obs||'').trim();
       saveDocsVault(); renderDocsVault();
     });
   });
   grid.querySelectorAll('.sl-mini-btn[data-act="del"]').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      if(!confirm('Excluir este documento do cofre?')) return;
+    btn.addEventListener('click', async ()=>{
+      if(!(await mcConfirm('Excluir este documento do cofre?'))) return;
       docsVault = docsVault.filter(p=>p.id!==+btn.dataset.id);
       saveDocsVault(); renderDocsVault();
     });
@@ -6461,28 +6506,28 @@ function renderNumbers(){
   ).join('');
   html += `<div class="sl-add-card" id="addNumberBtn">+ Adicionar número</div>`;
   grid.innerHTML = html;
-  document.getElementById('addNumberBtn').addEventListener('click', ()=>{
-    const label = prompt('O que é esse número (ex: "Emergência", "CEP", "Conta bancária"):');
+  document.getElementById('addNumberBtn').addEventListener('click', async ()=>{
+    const label = (await mcPrompt('O que é esse número (ex: "Emergência", "CEP", "Conta bancária"):'));
     if(!label || !label.trim()) return;
-    const number = prompt('O número/valor:');
+    const number = (await mcPrompt('O número/valor:'));
     if(!number || !number.trim()) return;
     numberItems.push({ id:Date.now(), label:label.trim(), number:number.trim() });
     saveNumbers(); renderNumbers();
     showToast('✓ Número salvo');
   });
   document.querySelectorAll('#numbersGrid .sl-mini-btn[data-act="edit"]').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
+    btn.addEventListener('click', async ()=>{
       const item = numberItems.find(p=>p.id===+btn.dataset.id);
-      const label = prompt('Nome:', item.label);
+      const label = (await mcPrompt('Nome:', item.label));
       if(label===null) return;
-      const number = prompt('Número:', item.number);
+      const number = (await mcPrompt('Número:', item.number));
       item.label = label.trim()||item.label; item.number = (number||item.number).trim();
       saveNumbers(); renderNumbers();
     });
   });
   document.querySelectorAll('#numbersGrid .sl-mini-btn[data-act="del"]').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      if(!confirm('Excluir este número?')) return;
+    btn.addEventListener('click', async ()=>{
+      if(!(await mcConfirm('Excluir este número?'))) return;
       numberItems = numberItems.filter(p=>p.id!==+btn.dataset.id);
       saveNumbers(); renderNumbers();
     });
@@ -6521,30 +6566,30 @@ function renderEmergencyGrid(){
   }).join('');
   html += `<div class="sl-add-card" id="addEmergencyBtn">+ Adicionar contato</div>`;
   grid.innerHTML = html;
-  document.getElementById('addEmergencyBtn').addEventListener('click', ()=>{
-    const nome = prompt('Nome do contato (ex: "Mãe", "Veterinário do Zenitsu", "Vizinho"):');
+  document.getElementById('addEmergencyBtn').addEventListener('click', async ()=>{
+    const nome = (await mcPrompt('Nome do contato (ex: "Mãe", "Veterinário do Zenitsu", "Vizinho"):'));
     if(!nome || !nome.trim()) return;
-    const numero = prompt('Telefone:');
+    const numero = (await mcPrompt('Telefone:'));
     if(!numero || !numero.trim()) return;
     emergencyContacts.push({ id:Date.now(), nome:nome.trim(), numero:numero.trim(), padrao:false });
     saveEmergencyContacts(); renderEmergencyGrid();
     showToast('✓ Contato de emergência salvo');
   });
   grid.querySelectorAll('.sl-mini-btn[data-act="edit"]').forEach(btn=>{
-    btn.addEventListener('click', e=>{
+    btn.addEventListener('click', async e=>{
       e.stopPropagation();
       const item = emergencyContacts.find(p=>String(p.id)===btn.dataset.id);
-      const nome = prompt('Nome:', item.nome);
+      const nome = (await mcPrompt('Nome:', item.nome));
       if(nome===null) return;
-      const numero = prompt('Telefone:', item.numero);
+      const numero = (await mcPrompt('Telefone:', item.numero));
       item.nome = nome.trim()||item.nome; item.numero = (numero||item.numero).trim();
       saveEmergencyContacts(); renderEmergencyGrid();
     });
   });
   grid.querySelectorAll('.sl-mini-btn[data-act="del"]').forEach(btn=>{
-    btn.addEventListener('click', e=>{
+    btn.addEventListener('click', async e=>{
       e.stopPropagation();
-      if(!confirm('Excluir este contato?')) return;
+      if(!(await mcConfirm('Excluir este contato?'))) return;
       emergencyContacts = emergencyContacts.filter(p=>String(p.id)!==btn.dataset.id);
       saveEmergencyContacts(); renderEmergencyGrid();
     });
