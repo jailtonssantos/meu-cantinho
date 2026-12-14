@@ -642,6 +642,15 @@ html[data-theme="light"] .app-modal-card{ background:rgba(250,250,253,0.97); }
 .tela-back{ border:1px solid var(--border-hi); background:var(--panel); color:var(--tx-mid); border-radius:12px; padding:8px 14px; font-size:13px; cursor:pointer; font-family:inherit; }
 .tela-title{ font-family:var(--font-display); font-size:22px; font-weight:600; }
 .tela-body{ max-width:900px; }
+.tree-anc{ position:relative; z-index:1; display:grid; row-gap:40px; justify-items:center; align-items:center; margin-bottom:44px; }
+.tree-node.small{ min-width:0; }
+.tree-node.small .tree-avatar{ width:42px; height:42px; font-size:14px; }
+.tree-node.small .tree-name{ max-width:68px; font-size:10px; }
+.tree-node.small .tree-role{ font-size:8px; }
+.tree-gens{ display:flex; gap:6px; flex-wrap:wrap; padding:2px 2px 10px; }
+.tree-gens span{ padding:5px 11px; border:1px solid var(--border-hi); border-radius:99px; font-size:11.5px; color:var(--tx-mid); cursor:pointer; white-space:nowrap; }
+.tree-gens span.on{ background:linear-gradient(135deg, var(--violet), var(--violet-2)); color:#fff; border-color:transparent; }
+
 .fn-title{ font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--tx-low); margin:14px 0 8px; }
 .fn-newline{ display:flex; gap:8px; margin-top:8px; align-items:stretch; }
 .fn-newline .fn-amt{ flex:1; }
@@ -1680,12 +1689,12 @@ body.tela-musica .player-popover-backdrop{ display:none !important; }
       <div class="panel-head"><span class="panel-title">🎂 Próximos aniversários</span></div>
       <div id="birthdaysList"></div>
     </div>
+    <div class="tree-gens" id="treeGens"></div>
+    <div class="tree-scroll-hint">← arraste para o lado para ver a árvore completa →</div>
     <div class="panel" style="overflow-x:auto;">
-      <div class="tree-scroll-hint">← arraste para o lado para ver a árvore completa →</div>
       <div class="tree-wrap" id="familyTreeWrap">
         <svg id="treeSvg" class="tree-svg"></svg>
-        <div class="tree-row" id="treeRowAvos"></div>
-        <div class="tree-row" id="treeRowPais"></div>
+        <div class="tree-anc" id="treeAnc"></div>
         <div class="tree-row" id="treeRowVoce"></div>
         <div class="tree-row" id="treeRowFilhos"></div>
       </div>
@@ -2101,7 +2110,7 @@ function openScreen(key){
     screenRestore = { el, ph, cls: cfg.cls || null };
     if(cfg.cls) document.body.classList.add(cfg.cls);
     document.getElementById('telaTitle').textContent = cfg.title;
-    if(el.querySelector('#familyTreeWrap')) requestAnimationFrame(()=>{ if(typeof drawFamilyTreeLines==='function') drawFamilyTreeLines(); });
+    if(el.querySelector('#familyTreeWrap')) requestAnimationFrame(()=>{ if(typeof drawFamilyTreeLines==='function'){ drawFamilyTreeLines(); if(typeof centerFamilyTree==='function') centerFamilyTree(); } });
   } else {
     body.appendChild(appModalBody);
     screenModal = true;
@@ -6137,6 +6146,8 @@ if(!familyTree){
     familyTree[k] = (familyTree[k]||[]).map(item=> typeof item === 'string' ? { name:item, birth:null } : item);
   });
   if(familyTree.youBirth === undefined) familyTree.youBirth = null;
+  if(!familyTree.anc || typeof familyTree.anc !== 'object') familyTree.anc = {};
+  if(![3,4,5,6].includes(familyTree.gens)) familyTree.gens = 6;
 })();
 function saveFamilyTree(){ try{ localStorage.setItem('mc_family_tree', JSON.stringify(familyTree)); }catch(e){} }
 
@@ -6228,6 +6239,7 @@ function allFamilyMembersWithBirth(){
   });
   familyTree.irmaos.forEach(p=>{ if(p.birth) list.push(p); });
   familyTree.filhos.forEach(p=>{ if(p.birth) list.push(p); });
+  Object.values(familyTree.anc || {}).forEach(p=>{ if(p && p.birth) list.push(p); });
   return list;
 }
 
@@ -6324,26 +6336,74 @@ function syncBirthdaysToAgenda(){
   }
 }
 
+// Árvore de ancestrais: numeração padrão (1=você; 2=pai, 3=mãe; 4..7=avós; 8..15=bisavós; 16..31=trisavós; 32..63=tataravós).
+// Pai de n = 2n; mãe de n = 2n+1.
+const TREE_KEY_BY_N = { 2:'pai', 3:'mae', 4:'avoPaterno', 5:'avoPaterna', 6:'avoMaterno', 7:'avoMaterna' };
+const TREE_BASE_ROLE = { 2:'Pai', 3:'Mãe', 4:'Avô paterno', 5:'Avó paterna', 6:'Avô materno', 7:'Avó materna' };
+function ancGet(n){ return TREE_KEY_BY_N[n] ? familyTree[TREE_KEY_BY_N[n]] : (familyTree.anc[n] || null); }
+function ancSet(n, p){
+  if(TREE_KEY_BY_N[n]){ familyTree[TREE_KEY_BY_N[n]] = p; return; }
+  if(p) familyTree.anc[n] = p; else delete familyTree.anc[n];
+}
+function ancGen(n){ return Math.floor(Math.log2(n)) + 1; }
+function ancRole(n){
+  if(TREE_BASE_ROLE[n]) return TREE_BASE_ROLE[n];
+  const names = { 4:['Bisavô','Bisavó'], 5:['Trisavô','Trisavó'], 6:['Tataravô','Tataravó'] }[ancGen(n)];
+  return n % 2 === 0 ? names[0] : names[1];
+}
+function ancTitle(n){
+  if(TREE_BASE_ROLE[n]) return TREE_BASE_ROLE[n];
+  const child = n >> 1, cp = ancGet(child);
+  const lado = ((n >> (ancGen(n) - 2)) === 2) ? 'lado paterno' : 'lado materno';
+  if(cp && cp.name) return (n % 2 === 0 ? 'Pai' : 'Mãe') + ' de ' + cp.name + ' ('+ancRole(n)+')';
+  return ancRole(n) + ' · ' + lado;
+}
+function makeAncNode(n){
+  const p = ancGet(n), role = ancRole(n), gen = ancGen(n);
+  const el = document.createElement('div');
+  el.className = 'tree-node' + (p ? '' : ' empty') + (gen >= 4 ? ' small' : '');
+  el.dataset.n = String(n);
+  el.innerHTML = p
+    ? `<div class="tree-avatar">${mEsc(treeInitial(p.name))}</div><div class="tree-name">${mEsc(p.name)}</div><div class="tree-role">${role}${p.birth?' 🎂':''}</div>`
+    : `<div class="tree-avatar">+</div><div class="tree-name">${role}</div>`;
+  el.addEventListener('click', ()=>{
+    openPersonModal(ancTitle(n), p, (updated)=>{ ancSet(n, updated); saveFamilyTree(); renderFamilyTree(); },
+      p ? ()=>{ ancSet(n, null); saveFamilyTree(); renderFamilyTree(); } : null);
+  });
+  return el;
+}
+function renderTreeGens(){
+  const box = document.getElementById('treeGens');
+  if(!box) return;
+  const labels = { 3:'Até os avós', 4:'+ Bisavós', 5:'+ Trisavós', 6:'+ Tataravós' };
+  box.innerHTML = [3,4,5,6].map(g=>`<span data-g="${g}" class="${familyTree.gens===g?'on':''}">${labels[g]}</span>`).join('');
+  box.querySelectorAll('span').forEach(sp=> sp.addEventListener('click', ()=>{ familyTree.gens = +sp.dataset.g; treeNeedsCenter = true; saveFamilyTree(); renderFamilyTree(); }));
+}
+
 function renderFamilyTree(){
-  const rowAvos = document.getElementById('treeRowAvos');
-  const rowPais = document.getElementById('treeRowPais');
+  const anc = document.getElementById('treeAnc');
   const rowVoce = document.getElementById('treeRowVoce');
   const rowFilhos = document.getElementById('treeRowFilhos');
-  rowAvos.innerHTML = ''; rowPais.innerHTML = ''; rowVoce.innerHTML = ''; rowFilhos.innerHTML = '';
-
-  rowAvos.appendChild(makeSingleNode('avoPaterno','Avô paterno'));
-  rowAvos.appendChild(makeSingleNode('avoPaterna','Avó paterna'));
-  const gap1 = document.createElement('div'); gap1.style.width='36px'; rowAvos.appendChild(gap1);
-  rowAvos.appendChild(makeSingleNode('avoMaterno','Avô materno'));
-  rowAvos.appendChild(makeSingleNode('avoMaterna','Avó materna'));
-
-  rowPais.appendChild(makeSingleNode('pai','Pai'));
-  rowPais.appendChild(makeSingleNode('mae','Mãe'));
+  anc.innerHTML = ''; rowVoce.innerHTML = ''; rowFilhos.innerHTML = '';
+  const G = familyTree.gens;                 // gerações mostradas (3 = até avós ... 6 = até tataravós)
+  const C = Math.pow(2, G - 1);              // colunas = pessoas na linha de cima
+  const colW = G <= 3 ? 104 : (G === 4 ? 92 : 74);
+  anc.style.gridTemplateColumns = 'repeat('+C+', '+colW+'px)';
+  document.getElementById('familyTreeWrap').style.minWidth = (C * colW + 40) + 'px';
+  for(let g = G; g >= 2; g--){
+    const w = Math.pow(2, G - g), row = G - g + 1;
+    for(let n = Math.pow(2, g-1); n < Math.pow(2, g); n++){
+      const el = makeAncNode(n);
+      el.style.gridRow = String(row);
+      el.style.gridColumn = ((n - Math.pow(2, g-1)) * w + 1) + ' / span ' + w;
+      anc.appendChild(el);
+    }
+  }
 
   makeListNodes(rowVoce, 'irmaos', 'Irmão(ã)');
   const youEl = document.createElement('div');
   youEl.className = 'tree-node you';
-  youEl.innerHTML = `<div class="tree-avatar">${treeInitial(familyTree.youName)}</div><div class="tree-name">${familyTree.youName}</div><div class="tree-role">Você${familyTree.youBirth?' 🎂':''}</div>`;
+  youEl.innerHTML = `<div class="tree-avatar">${mEsc(treeInitial(familyTree.youName))}</div><div class="tree-name">${mEsc(familyTree.youName)}</div><div class="tree-role">Você${familyTree.youBirth?' 🎂':''}</div>`;
   youEl.addEventListener('click', ()=>{
     openPersonModal('Você', { name: familyTree.youName, birth: familyTree.youBirth }, (updated)=>{
       familyTree.youName = updated.name;
@@ -6356,14 +6416,26 @@ function renderFamilyTree(){
 
   makeListNodes(rowFilhos, 'filhos', 'Filho(a)');
 
+  renderTreeGens();
   renderBirthdaysList();
   syncBirthdaysToAgenda();
-  requestAnimationFrame(drawFamilyTreeLines);
+  requestAnimationFrame(()=>{ drawFamilyTreeLines(); centerFamilyTree(); });
+}
+let treeNeedsCenter = true;
+function centerFamilyTree(){
+  if(!treeNeedsCenter) return;
+  const wrap = document.getElementById('familyTreeWrap');
+  const box = wrap && wrap.parentElement;
+  if(!box || box.clientWidth === 0) return;
+  treeNeedsCenter = false;
+  const you = wrap.querySelector('.tree-node.you');
+  if(you){ const yr = you.getBoundingClientRect(), br = box.getBoundingClientRect(); box.scrollLeft += (yr.left + yr.width/2) - (br.left + br.width/2); }
 }
 
 function drawFamilyTreeLines(){
   const wrap = document.getElementById('familyTreeWrap');
   const svg = document.getElementById('treeSvg');
+  if(!wrap || !svg) return;
   const wrapRect = wrap.getBoundingClientRect();
   svg.setAttribute('viewBox', '0 0 '+wrapRect.width+' '+wrapRect.height);
   svg.innerHTML = '';
@@ -6373,33 +6445,30 @@ function drawFamilyTreeLines(){
     const r = el.getBoundingClientRect();
     return { x: r.left + r.width/2 - wrapRect.left, y: r.top + r.height/2 - wrapRect.top, top: r.top - wrapRect.top, bottom: r.bottom - wrapRect.top };
   }
-  function line(p1, p2){
+  function line(p1, p2, faint){
     if(!p1 || !p2) return;
     const el = document.createElementNS('http://www.w3.org/2000/svg','path');
     const midY = (p1.y + p2.y) / 2;
     el.setAttribute('d', `M${p1.x},${p1.y} C${p1.x},${midY} ${p2.x},${midY} ${p2.x},${p2.y}`);
-    el.setAttribute('stroke', 'rgba(255,255,255,0.16)');
+    el.setAttribute('stroke', faint ? 'rgba(255,255,255,0.07)' : 'rgba(255,255,255,0.18)');
     el.setAttribute('stroke-width', '1.5');
     el.setAttribute('fill', 'none');
     svg.appendChild(el);
   }
 
-  const nodes = wrap.querySelectorAll('.tree-node');
-  const byKey = {};
-  nodes.forEach(n=>{ if(n.dataset.key) byKey[n.dataset.key] = n; });
+  const byN = {};
+  wrap.querySelectorAll('.tree-node[data-n]').forEach(n=>{ byN[n.dataset.n] = n; });
+  const you = center(wrap.querySelector('.tree-node.you'));
 
-  const avoP = center(byKey.avoPaterno), avoPa = center(byKey.avoPaterna);
-  const avoM = center(byKey.avoMaterno), avoMa = center(byKey.avoMaterna);
-  const pai = center(byKey.pai), mae = center(byKey.mae);
-  const you = center(document.querySelector('.tree-node.you'));
-
-  const paternalMid = avoP && avoPa ? { x:(avoP.x+avoPa.x)/2, y: avoP.bottom } : null;
-  const maternalMid = avoM && avoMa ? { x:(avoM.x+avoMa.x)/2, y: avoM.bottom } : null;
-  if(paternalMid && pai) line({x:paternalMid.x, y:paternalMid.y}, {x:pai.x, y:pai.top});
-  if(maternalMid && mae) line({x:maternalMid.x, y:maternalMid.y}, {x:mae.x, y:mae.top});
-
-  const parentsMid = pai && mae ? { x:(pai.x+mae.x)/2, y: pai.bottom } : (pai ? {x:pai.x,y:pai.bottom} : (mae ? {x:mae.x,y:mae.bottom} : null));
-  if(parentsMid && you) line({x:parentsMid.x, y:parentsMid.y}, {x:you.x, y:you.top});
+  // cada pessoa liga ao casal de pais acima dela
+  const maxChild = Math.pow(2, familyTree.gens - 1) - 1;
+  for(let n = 1; n <= maxChild; n++){
+    const child = n === 1 ? you : center(byN[n]);
+    const f = center(byN[2*n]), m = center(byN[2*n+1]);
+    if(!child || !f || !m) continue;
+    const filled = !!(ancGet(2*n) || ancGet(2*n+1));
+    line({ x:(f.x+m.x)/2, y:f.bottom }, { x:child.x, y:child.top }, !filled);
+  }
 
   const filhos = wrap.querySelectorAll('#treeRowFilhos .tree-node');
   filhos.forEach(f=>{
